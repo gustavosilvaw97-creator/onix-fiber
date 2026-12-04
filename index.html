@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onix Fiber | Oficina OLLI</title>
+<meta name="description" content="Projeto da nova fachada da Onix Fiber, por Oficina OLLI.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="Onix Fiber · Nova fachada">
+<meta property="og:description" content="Apresentação do projeto de fachada, por Oficina OLLI.">
+<meta property="og:image" content="img/longe.jpg">
+<link rel="preload" as="image" href="img/antes.jpg">
+<style>
+/* Plano: azul de ACM quase preto como fundo, vermelho da faixa e prata da moldura como acentos.
+   A fibra óptica vira linguagem: linhas de luz que correm pelo fundo e acendem a cada etapa. */
+:root{color-scheme:dark;--bg:#05070d;--bg2:#0b1020;--bg3:#10172d;--line:#1b2338;--tx:#f2f5fb;--mu:#98a2ba;--b:#2f63ff;--b2:#1c3eaa;--r:#ff2d3d;--s:#c9cfd9;--olli:#ffcc00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2{font-weight:300;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,7.4vw,104px);line-height:.96}
+h2{font-size:clamp(32px,4.4vw,58px);line-height:1.04}
+h3{font-weight:400}
+b,strong{font-weight:700}
+.fx{display:inline-block;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;color:#fff;position:relative;padding:0 .28em;margin:0 .05em;z-index:0}
+.fx::before{content:"";position:absolute;inset:.08em 0 .02em;background:linear-gradient(90deg,#d9121f,var(--r));transform:skewX(-14deg) scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.2,1) .25s;z-index:-1;box-shadow:0 10px 40px -8px rgba(255,45,61,.7)}
+.in .fx::before,.fx.in::before,.gate .fx::before,.mt .fx::before{transform:skewX(-14deg) scaleX(1)}
+.ac{background:linear-gradient(90deg,#fff 0,#9fb6ff 45%,#ff6874 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:110px 0;position:relative}
+.num{display:flex;align-items:center;gap:12px;color:var(--s);font-size:12px;letter-spacing:.28em;margin-bottom:20px;text-transform:uppercase}
+.num::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--b) 0 50%,var(--r) 50%)}
+p.txt{color:#c6cddc;font-size:18px;max-width:560px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:40px;font-size:15px;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.btn:hover{border-color:#fff}
+.btn.p{background:linear-gradient(90deg,var(--b),#4f7dff);border-color:transparent;font-weight:700;box-shadow:0 10px 40px -10px rgba(47,99,255,.8)}
+.btn.p:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js h2 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .in h2 .w{opacity:1;transform:none}
+@media(max-width:560px){section{padding:72px 0}p.txt{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+#fibra{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header,footer,.dock{position:relative;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="fibra" aria-hidden="true"></canvas>
+
+<style>
+.gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#05070d radial-gradient(ellipse at 50% 55%,#12246e,#05070d 72%)}
+.orb{position:relative;width:min(560px,86vw);margin:20px 0}
+.orbita{position:absolute;left:-22%;top:-75%;width:144%;height:250%;overflow:visible;pointer-events:none}
+.orbita ellipse{fill:none;stroke-linecap:round}
+.orbita .o0{stroke:rgba(80,120,255,.18);stroke-width:1.5}
+.orbita .o1{stroke:#5b8cff;stroke-width:3;stroke-dasharray:22 78;filter:drop-shadow(0 0 6px #3d7bff) drop-shadow(0 0 16px #2f63ff);animation:orb 4.5s linear infinite}
+.orbita .o2{stroke:#ff3b4a;stroke-width:2.5;stroke-dasharray:12 88;filter:drop-shadow(0 0 6px #ff2d3d);animation:orb 6.5s linear infinite reverse}
+@keyframes orb{to{stroke-dashoffset:-100}}
+@media(max-width:600px){.orbita{left:-8%;width:116%;top:-60%;height:220%}}
+.gate .slogan{font-weight:800;font-style:italic;letter-spacing:.08em;font-size:clamp(13px,1.6vw,16px);text-transform:uppercase;margin-top:-12px}
+.gate>.ct{position:relative;z-index:1;display:grid;gap:26px;justify-items:center;max-width:720px;width:100%}
+.gate.off{opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .9s,transform .9s,visibility 0s .9s}
+.gate .olli{height:38px}
+.gate small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}
+.selo{position:relative;width:100%;z-index:1;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 120px -20px rgba(47,99,255,.75),0 0 80px -30px rgba(255,45,61,.7);animation:pulsa 4s ease-in-out infinite}
+.selo img{width:100%}
+.selo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:brilho 3.6s ease-in-out 1s infinite}
+@keyframes brilho{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes pulsa{50%{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 140px -10px rgba(47,99,255,.95),0 0 100px -20px rgba(255,45,61,.8)}}
+.gate h1{font-size:clamp(30px,4.6vw,52px)}
+.gate .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.gate .fone{font-size:12.5px;color:var(--mu);display:flex;gap:8px;align-items:center}
+.gate .fone i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mu);position:relative}
+.gate .fone i::after{content:"";position:absolute;left:3px;top:3px;width:4px;height:4px;border-radius:50%;background:var(--mu)}
+</style>
+<div class="gate" id="gate" role="dialog" aria-label="Entrada da apresentação">
+    <div class="ct">
+    <svg class="olli" viewBox="0 0 2420 1790" role="img" aria-label="Oficina OLLI"><use href="#olli"/></svg>
+    <small>Apresentação do projeto de fachada</small>
+    <div class="orb"><svg class="orbita" viewBox="0 0 1000 400" aria-hidden="true" preserveAspectRatio="none"><ellipse class="o0" cx="500" cy="200" rx="480" ry="150"/><ellipse class="o1" cx="500" cy="200" rx="480" ry="150" pathLength="100"/><ellipse class="o2" cx="500" cy="200" rx="440" ry="175" pathLength="100"/></svg><div class="selo"><img src="img/selo.jpg" width="900" height="245" alt="Logo Onix Fiber em letras 3D, ONIX em vermelho e FIBER em branco"></div></div>
+    <span class="slogan">Sua internet 100% fibra óptica</span>
+    <h1>A nova cara da <span class="fx">Onix Fiber</span></h1>
+    <div class="cta">
+      <button class="btn p" id="entrar" type="button">Entrar na apresentação</button>
+      <button class="btn" id="entrar-mudo" type="button">Entrar sem som</button>
+    </div>
+    <span class="fone" id="fone-aviso"><i></i>Melhor com som</span>
+  </div>
+</div>
+<audio id="trilha" src="audio/trilha.mp3" loop preload="auto"></audio>
+
+<style>
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--b),var(--r));z-index:30;box-shadow:0 0 12px var(--b)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(5,7,13,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{height:32px;width:auto;display:block}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);line-height:1.5}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{color:#d5dbe7;transition:color .3s}nav a:hover{color:#fff}
+.som{min-height:38px;padding:0 14px;font-size:13px;white-space:nowrap;gap:8px}
+.som .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.som .eq i{width:2px;height:3px;background:currentColor;border-radius:1px}
+.som[aria-pressed="true"]{border-color:var(--b);color:#fff;background:rgba(47,99,255,.18)}
+.som[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite}
+.som .eq i:nth-child(2){animation-delay:.2s}.som .eq i:nth-child(3){animation-delay:.4s}.som .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:12px}}
+.som[hidden]{display:none}
+@media(max-width:1060px){nav{display:none}}
+@media(max-width:560px){.brand small{display:none}.bar{height:60px}}
+</style>
+<div class="prog" id="prog"></div>
+<header id="hd"><div class="wrap bar">
+  <div class="brand"><svg class="logo" viewBox="0 0 2420 1790" aria-hidden="true"><use href="#olli"/></svg><div><small>Oficina OLLI</small><small>Projeto Onix Fiber</small></div></div>
+  <nav><a href="#montagem">A montagem</a><a href="#explore">A fachada</a><a href="#modelo">Modelo 3D</a><a href="#luz">Dia &amp; noite</a><a href="#galeria">Galeria</a><a href="#movimento">Em movimento</a><a href="#valor">Investimento</a></nav>
+  <button class="btn som" id="som" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="som-t">Som</span></button>
+</div></header>
+
+<main>
+<style>
+/* montagem: rolagem conduz a sequência da fachada antiga até a nova */
+.mt{height:520vh;position:relative}
+.mt .st{position:-webkit-sticky;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.mt .ly{position:absolute;inset:0;will-change:opacity,transform}
+.mt .ly img,.mt .ly video{width:100%;height:100%;object-fit:cover}
+.mt .ly{opacity:0}.mt .ly.l0{opacity:1}
+.mt .vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.55) 0,rgba(5,7,13,0) 22%,rgba(5,7,13,0) 55%,rgba(5,7,13,.85) 100%);pointer-events:none}
+.mt .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(140,175,255,.95),rgba(47,99,255,.35) 35%,transparent 70%);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.mt .cap{position:absolute;left:0;right:0;bottom:9vh;pointer-events:none;z-index:2}
+.mt .cap .wrap{display:grid;gap:10px}
+.mt .et{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--s)}
+.mt .tt{position:relative;height:clamp(60px,9vw,120px)}
+.mt .tt h2{position:absolute;left:0;bottom:0;font-size:clamp(42px,7vw,96px);font-weight:300;line-height:1;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.mt .tt h2.on{opacity:1;transform:none}
+.mt .sub{color:#dfe5f1;font-size:17px;max-width:520px;min-height:3em;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.mt .trilho{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:grid;gap:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.mt .trilho span{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.45);transition:color .4s}
+.mt .trilho span::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .4s,box-shadow .4s}
+.mt .trilho span.on{color:#fff}.mt .trilho span.on::before{background:var(--b);border-color:var(--b);box-shadow:0 0 12px var(--b)}
+.mt .rola{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#fff;transition:opacity .5s;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.mt .rola i{width:22px;height:36px;border:2px solid #fff;border-radius:14px;position:relative}
+.mt .rola i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:rl 1.6s ease-in-out infinite}
+@keyframes rl{50%{transform:translateY(10px);opacity:.3}}
+.mt .barra{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--b),var(--r))}
+@media(max-width:700px){.mt .trilho{display:none}.mt .cap{bottom:12vh}.mt .ly img{object-position:50% 50%}}
+</style>
+<div class="mt" id="montagem" aria-label="A fachada antiga se transformando na nova">
+  <div class="st" id="mt-st">
+    <div class="ly l0" id="ly0"><img src="img/antes.jpg" width="1672" height="941" alt="A fachada de hoje da Onix Fiber, com a placa branca"></div>
+    <div class="ly" id="ly1"><img src="img/rasga.jpg" width="1672" height="941" alt="A placa branca antiga se soltando em faíscas azuis"></div>
+    <div class="ly" id="ly2"><img src="img/monta.jpg" width="1672" height="941" alt="Os painéis azuis, a faixa vermelha e a logo da nova fachada se encaixando no lugar"></div>
+    <div class="ly" id="ly3"><video id="mt-vid" src="video/cidade.mp4" poster="img/cidade-poster.jpg" muted loop playsinline preload="metadata" aria-label="A nova fachada pronta ao pôr do sol, com pessoas e carros passando"></video></div>
+    <div class="flash" id="flash"></div>
+    <div class="vig"></div>
+    <div class="rola" id="rola"><i></i>Role para montar</div>
+    <div class="trilho" aria-hidden="true"><span data-s="0">Hoje</span><span data-s="1">A virada</span><span data-s="2">Montagem</span><span data-s="3">Pronta</span></div>
+    <div class="cap"><div class="wrap">
+      <div class="et" id="mt-et">01 / 04</div>
+      <div class="tt"><h2 class="on" data-h="0">Hoje.</h2><h2 data-h="1">A virada.</h2><h2 data-h="2">Peça por peça.</h2><h2 data-h="3"><span class="fx">Onix Fiber</span> nova.</h2></div>
+      <p class="sub" id="mt-sub">A loja que todo mundo já conhece, com a placa branca de sempre.</p>
+    </div></div>
+    <div class="barra" id="mt-bar"></div>
+  </div>
+</div>
+
+<style>
+.fita{position:relative;z-index:2;overflow:hidden;padding:26px 0;transform:skewY(-2.5deg);margin:-10px 0 0}
+.fita .t{display:flex;width:max-content;animation:corre 26s linear infinite;background:linear-gradient(90deg,#1a3fc4,#2f63ff);box-shadow:0 0 40px -6px rgba(47,99,255,.9)}
+.fita.v .t{background:linear-gradient(90deg,#c50f1c,var(--r));animation-duration:32s;animation-direction:reverse;box-shadow:0 0 40px -6px rgba(255,45,61,.8)}
+.fita span{white-space:nowrap;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(18px,2.4vw,30px);padding:12px 0;letter-spacing:.02em}
+.fita span::after{content:"\2726";margin:0 28px;opacity:.7;font-style:normal}
+@keyframes corre{to{transform:translateX(-50%)}}
+</style>
+<div class="fita" aria-hidden="true"><div class="t"><span>Onix Fiber</span><span>100% fibra óptica</span><span>Nova fachada</span><span>ACM azul</span><span>LED azul</span><span>Onix Fiber</span><span>100% fibra óptica</span><span>Nova fachada</span><span>ACM azul</span><span>LED azul</span><span>Onix Fiber</span><span>100% fibra óptica</span><span>Nova fachada</span><span>ACM azul</span><span>LED azul</span><span>Onix Fiber</span><span>100% fibra óptica</span><span>Nova fachada</span><span>ACM azul</span><span>LED azul</span></div></div>
+
+<style>
+.intro{padding:140px 0 90px}
+.intro .g{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:end}
+.intro h2{font-size:clamp(40px,6vw,84px);line-height:.98}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:70px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fatos>div{background:rgba(11,16,32,.85);padding:26px 22px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.fatos b{display:block;font-size:clamp(28px,3vw,40px);font-weight:300;letter-spacing:-.02em}
+.fatos span{color:var(--mu);font-size:14px}
+.fatos i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:1px}
+@media(max-width:900px){.intro .g{grid-template-columns:1fr}.fatos{grid-template-columns:1fr 1fr}}
+</style>
+<section class="intro"><div class="wrap">
+  <div class="g">
+    <div class="rv"><div class="num">O conceito</div><h2>Uma fachada que <span class="fx">conecta</span></h2></div>
+    <p class="txt rv">Internet é velocidade e confiança. A nova frente leva isso para a rua: o azul da marca em ACM, uma faixa vermelha cortando o painel com as trilhas de um circuito e a logo em relevo dentro de uma moldura prata, com uma linha de LED azul que acende à noite.</p>
+  </div>
+  <div class="fatos rv">
+    <div><b><i style="background:#1f45c4"></i>Azul</b><span>Painel em ACM, a cor da marca</span></div>
+    <div><b><i style="background:var(--r)"></i>Vermelho</b><span>Faixa diagonal com o circuito</span></div>
+    <div><b><i style="background:var(--s)"></i>Prata</b><span>Recortes e moldura da logo</span></div>
+    <div><b><i style="background:#3d7bff;box-shadow:0 0 10px #3d7bff"></i>LED</b><span>Linha azul acesa no topo</span></div>
+  </div>
+</div></section>
+
+<style>
+.inter{position:relative;margin-top:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.inter img{width:100%;aspect-ratio:1514/1039;object-fit:cover}
+.hot{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:0;background:rgba(5,7,13,.65);color:#fff;font-size:14px;font-weight:700;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 0 0 2px rgba(255,255,255,.85);transition:transform .3s,background .3s,box-shadow .3s}
+.hot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:ping 2.2s ease-out infinite}
+.hot.on{background:var(--b);transform:scale(1.18);box-shadow:0 0 0 2px #fff,0 0 30px var(--b)}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
+.exp{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+.detail{position:-webkit-sticky;position:sticky;top:96px;border:1px solid var(--line);border-radius:10px;padding:28px;background:linear-gradient(160deg,rgba(28,62,170,.28),rgba(11,16,32,.9));min-height:260px}
+.detail .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu)}
+.detail h3{font-size:clamp(26px,2.6vw,34px);margin-top:10px;line-height:1.1}
+.detail p{color:#cfd6e4;margin-top:12px;font-size:16.5px}
+.detail .nav{display:flex;gap:8px;margin-top:22px;align-items:center}
+.detail .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.detail .nav button:hover{border-color:#fff}
+.detail .nav .t{margin-left:auto;white-space:nowrap}
+.mats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.mat{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(11,16,32,.8);text-align:left;color:var(--tx);cursor:pointer;transition:border-color .3s,transform .3s}
+.mat:hover{border-color:rgba(255,255,255,.5);transform:translateY(-3px)}
+.mat i{display:block;height:58px;border-radius:6px;margin-bottom:10px}
+.mat b{font-size:14px;display:block}.mat span{font-size:12.5px;color:var(--mu)}
+@media(max-width:900px){.exp{grid-template-columns:1fr}.detail{position:static;min-height:0}.mats{grid-template-columns:repeat(2,1fr)}.hot{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:11.5px}.hot::after{inset:-5px}}
+</style>
+<section id="explore"><div class="wrap">
+  <div class="rv"><div class="num">01 · A fachada</div><h2>Cada detalhe tem um <span class="fx">motivo</span></h2><p class="txt">Toque nos números para ver do que é feita cada parte.</p></div>
+  <div class="exp">
+    <div class="inter rv" id="inter">
+      <img src="img/logo-lateral.jpg" width="1514" height="1039" alt="A nova fachada vista de lado, com o painel azul, a faixa vermelha de circuito, a logo em relevo e a telha branca por baixo" loading="lazy">
+    </div>
+    <div class="detail rv" aria-live="polite">
+      <div class="k" id="d-k">1 / 9</div>
+      <h3 id="d-t"></h3>
+      <p id="d-p"></p>
+      <div class="nav"><button type="button" id="d-ant" aria-label="Detalhe anterior">&#8249;</button><button type="button" id="d-prox" aria-label="Próximo detalhe">&#8250;</button><button class="btn t" id="tour" type="button">Fazer o tour</button></div>
+    </div>
+  </div>
+  <div class="mats rv">
+    <button class="mat" type="button" data-go="1"><i style="background:linear-gradient(135deg,#2a52d6,#142c86)"></i><b>ACM azul</b><span>Painel principal</span></button>
+    <button class="mat" type="button" data-go="5"><i style="background:linear-gradient(135deg,#ff3b4a,#b3101c)"></i><b>Vermelho</b><span>Faixa de circuito</span></button>
+    <button class="mat" type="button" data-go="6"><i style="background:linear-gradient(135deg,#eef1f6,#9aa1ad)"></i><b>ACM prata</b><span>Recortes e moldura</span></button>
+    <button class="mat" type="button" data-go="0"><i style="background:linear-gradient(90deg,#0d1a4a,#3d7bff 50%,#0d1a4a);box-shadow:inset 0 0 18px #3d7bff"></i><b>LED azul</b><span>Linha acesa no topo</span></button>
+    <button class="mat" type="button" data-go="8"><i style="background:repeating-linear-gradient(90deg,#f4f5f7 0 10px,#d4d7dd 10px 14px)"></i><b>Telha</b><span>À parte, ver valor</span></button>
+  </div>
+</div></section>
+
+<style>
+.m3{position:relative;margin-top:36px;border-radius:10px;overflow:hidden;background:#0b0f1c;height:min(74vh,56vw);min-height:360px;border:1px solid var(--line)}
+.m3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:0}
+.m3.on canvas{touch-action:none}
+.m3 canvas:active{cursor:grabbing}
+.m3 .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:linear-gradient(rgba(5,7,13,.45),rgba(5,7,13,.82)),url('img/lateral.jpg') center/cover}
+.m3 .capa b{font-size:clamp(24px,3vw,36px);font-weight:300}
+.m3 .capa small{color:#d8def0;font-size:13px}
+.m3 .barra{width:min(280px,70%);height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;display:none}
+.m3 .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--r))}
+.m3.carrega .barra{display:block}.m3.carrega #m3-abrir{display:none}
+.m3.on .capa{display:none}
+.m3 .ui{position:absolute;left:12px;right:12px;bottom:12px;display:none;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.m3 .topo{position:absolute;top:12px;right:12px;display:none;gap:8px;pointer-events:none}
+.m3.on .ui,.m3.on .topo{display:flex}
+.m3 .ui button,.m3 .topo button{pointer-events:auto;background:rgba(5,7,13,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);color:#fff;min-height:40px;padding:0 14px;border-radius:40px;font-size:13px;cursor:pointer}
+.m3 .ui button:hover,.m3 .topo button:hover{border-color:#fff}
+.m3 .dica{position:absolute;top:12px;left:12px;right:190px;display:none;justify-content:flex-start;pointer-events:none}
+.m3.on .dica{display:flex}
+.m3 .dica span{background:rgba(5,7,13,.72);padding:7px 14px;border-radius:40px;font-size:12.5px;color:#dfe6f6;transition:opacity .6s}
+.m3.usou .dica span{opacity:0}
+.m3:fullscreen{height:100vh;border-radius:0;border:0}
+.m3-nota{margin-top:12px;font-size:13.5px;color:var(--mu);max-width:720px}
+@media(max-width:700px){.m3{height:66vh;min-height:380px}.m3 .ui{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none;left:0;right:0;padding:0 12px}.m3 .ui::-webkit-scrollbar{display:none}.m3 .ui button,.m3 .topo button{padding:0 12px;font-size:12.5px;min-height:38px;white-space:nowrap;flex:none}.m3 .dica{top:auto;bottom:60px;right:12px;justify-content:center}}
+</style>
+<section id="modelo"><div class="wrap">
+  <div class="rv"><div class="num">02 · Modelo 3D</div><h2>Gire, aproxime, <span class="fx">entre</span> na loja.</h2><p class="txt">A fachada e os vizinhos no 3D do projeto, com as medidas tiradas no local. Arraste para olhar de qualquer ângulo.</p></div>
+  <div class="m3 rv" id="m3">
+    <canvas id="m3-cv" tabindex="0" aria-label="Modelo 3D da fachada da Onix Fiber. Arraste para girar."></canvas>
+    <div class="capa">
+      <b>A fachada em 3D</b>
+      <button class="btn p" id="m3-abrir" type="button">Abrir o modelo 3D</button>
+      <div class="barra" aria-hidden="true"><i id="m3-prog"></i></div>
+      <small id="m3-msg">Arquivo leve. Funciona no celular e no computador.</small>
+    </div>
+    <div class="dica"><span id="m3-dica">Arraste para girar · role ou use dois dedos para aproximar</span></div>
+    <div class="ui">
+      <button type="button" data-v="0">Fachada</button>
+      <button type="button" data-v="1">De frente</button>
+      <button type="button" data-v="2">A logo</button>
+      <button type="button" data-v="3">De lado</button>
+      <button type="button" data-v="4">Por dentro</button>
+      <button type="button" data-v="5">Por cima</button>
+    </div>
+    <div class="topo">
+      <button type="button" id="m3-full">Tela cheia</button>
+      <button type="button" id="m3-sair" aria-label="Fechar o modelo 3D">Fechar</button>
+    </div>
+  </div>
+  <p class="m3-nota">Modelo de estudo, com cores chapadas. Vizinhos, móveis e plantas aparecem só como referência.</p>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid rgba(255,255,255,.3);color:var(--tx);padding:10px 20px;border-radius:40px;cursor:pointer;font-size:14px;min-height:44px}
+.tab.on{background:#fff;color:#0b1020;border-color:#fff}
+.luzbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:36px;align-items:center}
+.cmp{position:relative;margin-top:20px;border-radius:10px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:ew-resize;aspect-ratio:1024/579;border:1px solid var(--line);margin-top:36px}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px var(--b)}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:58px;height:58px;border-radius:50%;background:#fff;color:#0b1020;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.05em;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 8px 30px rgba(0,0,0,.5)}
+.cmp .lab{position:absolute;top:14px;padding:7px 14px;border-radius:30px;background:rgba(5,7,13,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:13px}
+.cmp .l1{left:14px}.cmp .l2{right:14px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.luz-nota{margin-top:12px;font-size:13.5px;color:var(--mu)}
+@media(max-width:560px){.cmp{aspect-ratio:4/3}.cmp img{object-position:30% 50%}.cmp .knob{width:48px;height:48px}}
+</style>
+<section id="luz"><div class="wrap">
+  <div class="rv"><div class="num">03 · Dia &amp; noite</div><h2>Arraste e veja <span class="fx">anoitecer</span></h2><p class="txt">No fim de tarde o azul e o vermelho chamam atenção de longe. À noite, a logo e o LED azul marcam a loja na avenida.</p></div>
+  <div class="cmp rv" id="cmp-luz" style="--x:55%">
+    <img id="luz-noite" src="img/real-noite.jpg" width="1024" height="579" alt="A nova fachada à noite, com a logo e o LED azul acesos e a rua molhada refletindo as luzes" loading="lazy">
+    <img id="luz-dia" class="top" src="img/real-por-do-sol.jpg" width="1024" height="579" alt="A mesma fachada no fim de tarde, com o céu alaranjado" loading="lazy">
+    <span class="lab l1">Pôr do sol</span><span class="lab l2">Noite</span>
+    <div class="linha"></div><div class="knob" aria-hidden="true">&#8249; &#8250;</div>
+    <input type="range" min="0" max="100" value="55" aria-label="Arraste para comparar o pôr do sol com a noite">
+  </div>
+  <p class="luz-nota">Imagens ilustrativas da fachada pronta.</p>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:40px}
+.card{position:relative;border-radius:10px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);background:#0b1020;padding:0;color:#fff;text-align:left;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card:hover{box-shadow:0 30px 80px -30px rgba(47,99,255,.6)}
+.card span{position:absolute;left:14px;bottom:12px;right:14px;font-size:14px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.card small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#d7ddea}
+.g1{grid-column:span 12;aspect-ratio:21/9}.g2{grid-column:span 7;aspect-ratio:4/3}.g3{grid-column:span 5;aspect-ratio:4/5}.g4{grid-column:span 6;aspect-ratio:16/10}
+@media(max-width:800px){.g1,.g2,.g3,.g4{grid-column:span 12;aspect-ratio:4/3}}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(3,4,8,.96);display:none;align-items:center;justify-content:center;padding:56px 16px 70px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;width:auto;border-radius:6px}
+.lb p{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#cfd6e4;font-size:14px;padding:0 70px}
+.lb .n{position:absolute;top:18px;left:20px;font-size:12px;letter-spacing:.2em;color:var(--mu)}
+.lb button{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%;transform:translateY(-50%)}.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+</style>
+<section id="galeria"><div class="wrap">
+  <div class="rv"><div class="num">04 · Galeria</div><h2>Passeie pelo <span class="fx">projeto</span></h2><p class="txt">Toque em qualquer imagem para ver em tela cheia.</p></div>
+  <div class="grid" id="grid">
+    <button class="card g1 rv" type="button"><img src="img/longe.jpg" width="1920" height="1086" alt="A nova fachada vista do outro lado da avenida ao pôr do sol" loading="lazy"><span><small>Vista da avenida</small>Pôr do sol, com a rua molhada</span></button>
+    <button class="card g4 rv" type="button"><img src="img/frente-perto.jpg" width="1024" height="683" alt="A fachada de frente, com um casal entrando na loja e a calçada molhada" loading="lazy"><span><small>De frente</small>A entrada da loja</span></button>
+    <button class="card g4 rv" type="button"><img src="img/lateral-esquerda.jpg" width="1024" height="683" alt="A fachada vista pela esquerda, ao longo da calçada, com o painel azul em destaque" loading="lazy"><span><small>Pela esquerda</small>Quem vem pela calçada já vê</span></button
+>
+    <button class="card g2 rv" type="button"><img src="img/lateral.jpg" width="1920" height="1280" alt="A fachada vista pela direita, com o carro da Onix Fiber e pessoas entrando" loading="lazy"><span><small>Pela calçada</small>O movimento na porta da loja</span></button>
+    <button class="card g3 rv" type="button"><img src="img/logo-lateral.jpg" width="1514" height="1039" alt="Detalhe da fachada de lado, com as emendas do ACM e a telha branca" loading="lazy"><span><small>Detalhe</small>Emendas do ACM e telha branca</span></button>
+    <button class="card g4 rv" type="button"><img src="img/logo-frente.jpg" width="1920" height="1086" alt="A logo Onix Fiber de frente, em relevo dentro da moldura prata" loading="lazy"><span><small>A logo</small>Letras em relevo e moldura prata</span></button>
+    <button class="card g4 rv" type="button"><img src="img/monta.jpg" width="1672" height="941" alt="A nova fachada se montando sobre a antiga" loading="lazy"><span><small>A montagem</small>A fachada nova chegando</span></button>
+  </div>
+</div></section>
+
+<style>
+.vid{position:relative;margin-top:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1276/720;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<section id="movimento"><div class="wrap">
+  <div class="rv"><div class="num">05 · Em movimento</div><h2>A loja <span class="fx">viva</span>, no fim de tarde.</h2><p class="txt">Gente entrando, carro da empresa saindo e a fachada chamando atenção de quem passa.</p></div>
+  <div class="vid rv"><video id="vid-cidade" src="video/cidade.mp4" poster="img/cidade-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo da fachada pronta com movimento na rua"></video></div>
+  <div class="vbar rv"><button class="btn" id="vid-full" type="button">Ver em tela cheia</button><a class="btn" href="video/cidade.mp4" download="Onix Fiber - fachada em movimento.mp4">Baixar o vídeo</a></div>
+</div></section>
+
+<div class="fita v" aria-hidden="true"><div class="t"><span>Projeto Oficina OLLI</span><span>Onix Fiber</span><span>Pronta para acender</span><span>Projeto Oficina OLLI</span><span>Onix Fiber</span><span>Pronta para acender</span><span>Projeto Oficina OLLI</span><span>Onix Fiber</span><span>Pronta para acender</span><span>Projeto Oficina OLLI</span><span>Onix Fiber</span><span>Pronta para acender</span></div></div>
+
+<style>
+.valor{overflow:hidden}
+.valor .box{border:1px solid var(--line);border-radius:16px;padding:clamp(28px,5vw,64px);background:radial-gradient(ellipse at 85% 0,rgba(47,99,255,.35),transparent 55%),radial-gradient(ellipse at 0 100%,rgba(255,45,61,.18),transparent 50%),rgba(11,16,32,.9);position:relative}
+.valor .n{font-size:clamp(52px,10vw,128px);line-height:1;letter-spacing:-.03em;font-weight:200;margin-top:14px;font-variant-numeric:tabular-nums}
+.valor .n small{font-size:.32em;letter-spacing:0;color:var(--mu);margin-right:10px;vertical-align:.9em}
+.valor p{color:#cfd6e4;font-size:17px;margin-top:14px;max-width:620px}
+.esc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.esc>div{border:1px solid var(--line);border-radius:10px;padding:24px 26px;background:rgba(5,7,13,.55)}
+.esc>div:first-child{border-top:3px solid var(--b)}
+.esc>div.nao{border-top:3px solid #4a5168}
+.esc h3{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+.esc ul{list-style:none;display:grid;gap:10px;font-size:16px}
+.esc li{padding-left:26px;position:relative}
+.esc li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--b);border-bottom:2px solid var(--b);transform:rotate(-45deg)}
+.esc .nao li::before{width:12px;height:2px;border:0;background:#6b7390;transform:none;top:.72em}
+.alerta{margin-top:20px;border:1px solid rgba(255,190,60,.45);border-left:4px solid #ffb02e;border-radius:10px;padding:18px 22px 18px 58px;background:rgba(255,176,46,.08);position:relative}
+.alerta::before{content:"!";position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;background:#ffb02e;color:#1a1000;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.alerta b{display:block;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#ffc35c;margin-bottom:6px}
+.valor .alerta p{margin-top:6px;font-size:16px;color:#e9e3d6;max-width:none}
+.valor .obs{font-size:14px;color:var(--mu);margin-top:22px}
+@media(max-width:700px){.esc{grid-template-columns:1fr}}
+</style>
+<section id="valor" class="valor"><div class="wrap">
+  <div class="box rv">
+    <div class="num">06 · Investimento</div>
+    <h2>Valor da proposta</h2>
+    <div class="n" id="valor-n" data-v="29400"><small>R$</small><span>29.400,00</span></div>
+    <p>A nova fachada da Onix Fiber, do painel à logo, pronta para acender.</p>
+    <div class="esc">
+      <div><h3>Está incluso</h3><ul>
+        <li>Painel em ACM azul com recortes em ACM prata</li>
+        <li>Faixa vermelha com o desenho do circuito</li>
+        <li>Logo em relevo com moldura prata</li>
+        <li>Linha de LED azul no topo</li>
+        <li>Faixa azul da entrada com telefone e Instagram</li>
+      </ul></div>
+      <div class="nao"><h3>Não está incluso</h3><ul>
+        <li>Troca da telha</li>
+        <li>Calha e rufo</li>
+        <li>Pintura de parede</li>
+        <li>Parede de pedra e logo interna</li>
+        <li>Móveis e decoração da loja</li>
+        <li>Envelopamento do carro</li>
+        <li>Serviços fora da fachada</li>
+      </ul></div>
+    </div>
+    <div class="alerta" role="note">
+      <b>Atenção</b>
+      <p><strong>Telha, calha e rufo:</strong> a telha precisa ser trocada, mas esse serviço não entra no valor da fachada. Antes, um calheiro precisa olhar o telhado, e o valor é combinado à parte.</p>
+      <p><strong>Pintura de parede:</strong> também não está inclusa e é combinada à parte.</p>
+    </div>
+    <p class="obs">Imagens ilustrativas. Cores e acabamentos finais seguem o projeto aprovado.</p>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{padding:80px 0 52px;border-top:1px solid var(--line);background:rgba(5,7,13,.85)}
+footer .logo{height:52px;margin-bottom:30px}
+footer .big{font-size:clamp(36px,5.4vw,72px);line-height:1;font-weight:300;letter-spacing:-.02em;text-wrap:balance}
+footer .meta{display:flex;justify-content:space-between;gap:20px;margin-top:52px;color:var(--mu);font-size:13px;flex-wrap:wrap}
+.dock{display:none}
+@media(max-width:700px){.dock{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:25;background:rgba(5,7,13,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:40px;padding:6px;justify-content:space-between}.dock a{flex:1;text-align:center;padding:10px 2px;font-size:12.5px;border-radius:30px}.dock a.on{background:#fff;color:#0b1020}footer{padding-bottom:110px}}
+</style>
+<footer><div class="wrap">
+  <svg class="logo" viewBox="0 0 2420 1790" role="img" aria-label="Oficina OLLI"><use href="#olli"/></svg>
+  <p class="big">Onix Fiber.<br><span class="ac">Conectada com a rua.</span></p>
+  <div class="meta"><span>Projeto de fachada · Onix Fiber</span><span>Imagens ilustrativas do projeto.</span><span>Oficina OLLI · Itapuranga, Goiás</span></div>
+</div></footer>
+<div class="dock" id="dock"><a href="#montagem">Início</a><a href="#explore">Fachada</a><a href="#modelo">3D</a><a href="#luz">Luz</a><a href="#galeria">Fotos</a><a href="#valor">Valor</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Imagem ampliada"><span class="n" id="lb-n"></span><img id="lb-img" alt=""><p id="lb-p"></p><button class="x" type="button" aria-label="Fechar">&#215;</button><button class="pv" type="button" aria-label="Imagem anterior">&#8249;</button><button class="nx" type="button" aria-label="Próxima imagem">&#8250;</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="olli"><path fill="#ffcc00" d="M 1.25 1 L 234.609375 1 L 234.609375 1351.128906 C 234.609375 1462.835938 325.320312 1553.546875 437.066406 1553.546875 L 762.445312 1553.546875 L 762.445312 1786.90625 L 1.25 1786.90625 Z M 630.117188 234.359375 C 737.570312 239.203125 823.320312 327.953125 823.320312 436.558594 L 823.320312 1786.90625 L 1056.679688 1786.90625 L 1056.679688 1 L 295.484375 1 L 295.484375 234.359375 Z M 630.117188 234.359375 "/><g fill="#fff" transform="translate(1260,-591)"><path d="M 245.992188 1885.558594 C 290.148438 1885.558594 330.957031 1896.417969 368.410156 1918.242188 C 405.667969 1940.878906 435.511719 1970.925781 457.945312 2008.382812 C 479.972656 2046.144531 490.933594 2087.15625 490.933594 2131.617188 C 490.933594 2175.875 479.972656 2216.886719 457.945312 2254.746094 C 435.308594 2292.507812 405.464844 2322.351562 368.410156 2344.480469 C 331.363281 2366.613281 290.554688 2377.675781 245.992188 2377.675781 C 231.070312 2377.675781 216.65625 2376.457031 202.648438 2374.125 C 188.738281 2371.6875 175.238281 2368.136719 162.449219 2363.261719 C 149.554688 2358.390625 136.667969 2352.097656 123.773438 2344.378906 C 105.300781 2333.417969 88.648438 2320.628906 73.832031 2306.011719 C 58.910156 2291.289062 45.710938 2274.035156 34.242188 2254.242188 C 12.214844 2216.480469 1.25 2175.671875 1.25 2131.617188 C 1.25 2087.96875 12.214844 2046.957031 34.242188 2008.382812 C 45 1989.808594 57.792969 1972.957031 72.914062 1957.828125 C 87.941406 1942.804688 104.894531 1929.613281 123.773438 1918.242188 C 160.625 1896.417969 201.328125 1885.558594 245.992188 1885.558594 Z M 245.890625 1944.632812 C 213 1944.632812 181.941406 1952.957031 152.804688 1969.605469 C 123.46875 1987.472656 100.730469 2010.410156 84.691406 2038.53125 C 67.636719 2066.75 59.109375 2097.710938 59.109375 2131.617188 C 59.109375 2165.519531 67.636719 2196.480469 84.691406 2224.703125 C 100.933594 2253.222656 123.671875 2275.964844 152.804688 2293.015625 C 181.535156 2310.070312 212.59375 2318.597656 245.890625 2318.597656 C 279.695312 2318.597656 310.957031 2310.070312 339.890625 2293.015625 C 368.515625 2276.367188 391.050781 2253.628906 407.496094 2224.703125 C 423.734375 2196.277344 431.859375 2165.320312 431.859375 2131.617188 C 431.859375 2106.035156 427.1875 2081.875 417.847656 2059.035156 C 408.714844 2037.109375 395.414062 2017.316406 377.75 1999.652344 C 359.886719 1981.785156 339.890625 1968.085938 317.960938 1958.644531 C 294.3125 1949.304688 270.355469 1944.632812 245.890625 1944.632812 "/><path d="M 528.210938 1903.214844 L 587.898438 1903.214844 L 587.898438 2300.324219 L 722.90625 2300.324219 L 722.90625 2360.015625 L 528.210938 2360.015625 Z M 528.210938 1903.214844 "/><path d="M 996.992188 1903.214844 L 1056.679688 1903.214844 L 1056.679688 2360.015625 L 996.992188 2360.015625 Z M 996.992188 1903.214844 "/><path d="M 758.175781 1903.214844 L 817.863281 1903.214844 L 817.863281 2300.324219 L 952.867188 2300.324219 L 952.867188 2360.015625 L 758.175781 2360.015625 Z M 758.175781 1903.214844 "/></g></g></defs></svg>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOB=window.matchMedia&&matchMedia('(max-width: 700px)').matches;
+  document.documentElement.classList.add('js');
+
+  /* ===== fibra: linhas de luz no fundo ===== */
+  var FX={energia:0,alvo:0.35,burst:function(){}};
+  (function(){
+    var cv=$('#fibra'); if(!cv||!cv.getContext)return;
+    var cx=cv.getContext('2d'), W=0,H=0, dpr=Math.min(1.5,window.devicePixelRatio||1), linhas=[], pulsos=[], run=true;
+    function gera(){
+      linhas=[]; var n=MOB?14:26;
+      for(var i=0;i<n;i++){
+        // traçado de circuito: segmentos retos e diagonais a 45°
+        var pts=[], x=-40, y=Math.random()*H, passo=60+Math.random()*80;
+        pts.push([x,y]);
+        while(x<W+40){
+          var tp=Math.random();
+          if(tp<.55){x+=passo;} else {var d=(Math.random()<.5?-1:1)*(30+Math.random()*60);x+=Math.abs(d);y+=d;}
+          pts.push([x,y]);
+        }
+        var len=0,seg=[];for(var k=1;k<pts.length;k++){var l=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);seg.push(l);len+=l;}
+        linhas.push({p:pts,s:seg,len:len,c:Math.random()<.22?'r':'b'});
+      }
+    }
+    function tam(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gera();}
+    function ponto(L,t){var d=t*L.len;for(var k=0;k<L.s.length;k++){if(d<=L.s[k]){var a=L.p[k],b=L.p[k+1],q=d/L.s[k];return [a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];}d-=L.s[k];}return L.p[L.p.length-1];}
+    function novo(forte){var L=linhas[(Math.random()*linhas.length)|0];if(!L)return;pulsos.push({L:L,t:0,v:(.0015+Math.random()*.003)*(forte?2.4:1),f:forte?1:.6});}
+    FX.burst=function(n){for(var i=0;i<(n||12);i++)novo(true);};
+    var ult=0;
+    function frame(ts){
+      if(!run)return;
+      FX.energia+=(FX.alvo-FX.energia)*.05;
+      cx.clearRect(0,0,W,H);
+      var e=FX.energia;
+      cx.lineWidth=1;
+      for(var i=0;i<linhas.length;i++){var L=linhas[i];cx.strokeStyle=L.c==='r'?'rgba(255,45,61,'+(0.04+e*.05)+')':'rgba(70,110,255,'+(0.05+e*.07)+')';cx.beginPath();cx.moveTo(L.p[0][0],L.p[0][1]);for(var k=1;k<L.p.length;k++)cx.lineTo(L.p[k][0],L.p[k][1]);cx.stroke();}
+      if(Math.random()<.06+e*.25)novo(false);
+      cx.globalCompositeOperation='lighter';
+      for(var j=pulsos.length-1;j>=0;j--){
+        var P=pulsos[j];P.t+=P.v*(1+e*2);
+        if(P.t>1){pulsos.splice(j,1);continue;}
+        var cor=P.L.c==='r'?'255,60,75':'90,140,255';
+        for(var z=0;z<10;z++){var tt=P.t-z*.006;if(tt<0)break;var q=ponto(P.L,tt),al=(1-z/10)*P.f*(.5+e*.5);cx.fillStyle='rgba('+cor+','+al+')';cx.beginPath();cx.arc(q[0],q[1],z===0?2.4:1.6,0,6.283);cx.fill();}
+        var h=ponto(P.L,P.t);var g=cx.createRadialGradient(h[0],h[1],0,h[0],h[1],18);g.addColorStop(0,'rgba('+cor+','+(.35*P.f)+')');g.addColorStop(1,'rgba('+cor+',0)');cx.fillStyle=g;cx.beginPath();cx.arc(h[0],h[1],18,0,6.283);cx.fill();
+      }
+      cx.globalCompositeOperation='source-over';
+      requestAnimationFrame(frame);
+    }
+    tam(); var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(tam,150);});
+    if(RM){FX.energia=.3;run=false;/* desenha só as linhas */var r0=run;run=true;frame(0);run=false;}
+    else requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',function(){if(document.hidden)run=false;else if(!RM&&!run){run=true;requestAnimationFrame(frame);}});
+  })();
+
+  /* ===== entrada e trilha ===== */
+  var gate=$('#gate'), trilha=$('#trilha'), som=$('#som'), somT=$('#som-t'), VOL=0.5, sobe=null, temSom=true;
+  function semAudio(){temSom=false;som.hidden=true;$('#entrar-mudo').hidden=true;$('#fone-aviso').hidden=true;}
+  trilha.addEventListener('error',semAudio);
+  if(trilha.error)semAudio();
+  function marcaSom(){var on=!trilha.paused;som.setAttribute('aria-pressed',on?'true':'false');somT.textContent=on?'Som ligado':'Som';}
+  function ligaSom(){
+    if(!temSom)return;
+    trilha.volume=0; var p=trilha.play();
+    if(p&&p.then){p.then(function(){clearInterval(sobe);sobe=setInterval(function(){var v=Math.min(VOL,trilha.volume+0.025);trilha.volume=v;if(v>=VOL)clearInterval(sobe);},90);marcaSom();}).catch(marcaSom);}
+    else{trilha.volume=VOL;marcaSom();}
+  }
+  function entra(comSom){gate.classList.add('off');document.body.style.overflow='';if(comSom)ligaSom();FX.burst(18);FX.alvo=.6;setTimeout(function(){FX.alvo=.35;},1400);revela();}
+  document.body.style.overflow='hidden';
+  $('#entrar').addEventListener('click',function(){entra(true);});
+  $('#entrar-mudo').addEventListener('click',function(){entra(false);});
+  som.addEventListener('click',function(){if(trilha.paused)ligaSom();else{clearInterval(sobe);trilha.pause();marcaSom();}});
+
+  /* ===== montagem guiada pela rolagem ===== */
+  var mt=$('#montagem'), lys=[0,1,2,3].map(function(i){return $('#ly'+i);}), flash=$('#flash'), hs=$$('.mt [data-h]'), tr=$$('.mt .trilho span'), et=$('#mt-et'), sub=$('#mt-sub'), bar=$('#mt-bar'), rola=$('#rola'), mv=$('#mt-vid'), etapa=-1;
+  var SUB=['A loja que todo mundo já conhece, com a placa branca de sempre.','A placa velha sai de cena. Começa a virada.','Painéis azuis, a faixa vermelha e a logo se encaixam no lugar.','A nova fachada pronta, chamando atenção de quem passa.'];
+  function cl(v){return v<0?0:v>1?1:v;}
+  function ss(a,b,x){var t=cl((x-a)/(b-a));return t*t*(3-2*t);}
+  function montagem(){
+    var r=mt.getBoundingClientRect(), tot=mt.offsetHeight-innerHeight, p=cl(-r.top/tot);
+    var a1=ss(.12,.26,p), a2=ss(.36,.5,p), a3=ss(.62,.8,p);
+    lys[1].style.opacity=a1; lys[2].style.opacity=a2; lys[3].style.opacity=a3;
+    var z=1+p*.06; lys[0].style.transform='scale('+z+')';lys[1].style.transform='scale('+(z+.01)+')';lys[2].style.transform='scale('+(1.02+p*.05)+')';lys[3].style.transform='scale('+(1.18-a3*.18)+')';
+    var fl=Math.max(0,1-Math.abs(p-.19)/.05)*.9+Math.max(0,1-Math.abs(p-.43)/.05)*.7+Math.max(0,1-Math.abs(p-.71)/.06);
+    flash.style.opacity=Math.min(1,fl);
+    var e=p<.17?0:p<.41?1:p<.68?2:3;
+    if(e!==etapa){
+      if(etapa>=0)FX.burst(e===3?28:12);
+      etapa=e; hs.forEach(function(h,i){h.classList.toggle('on',i===e);}); tr.forEach(function(s,i){s.classList.toggle('on',i===e);});
+      et.textContent='0'+(e+1)+' / 04'; sub.textContent=SUB[e];
+      if(e===3){var q=mv.play();if(q&&q.catch)q.catch(function(){});}else mv.pause();
+    }
+    FX.alvo=.35+Math.min(.6,fl*.6);
+    bar.style.width=(p*100)+'%';
+    rola.style.opacity=p>.03?0:1;
+  }
+
+  /* ===== progresso, cabeçalho e dock ===== */
+  var prog=$('#prog'), hd=$('#hd'), dock=$$('#dock a'), tick=false;
+  function rolou(){
+    tick=false;
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight, y=h.scrollTop||document.body.scrollTop;
+    prog.style.width=(max>0?y/max*100:0)+'%';
+    hd.classList.toggle('solid',y>mt.offsetHeight-innerHeight-10);
+    var atual=null;
+    dock.forEach(function(a){var el=$(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<innerHeight*0.45)atual=a;});
+    dock.forEach(function(a){a.classList.toggle('on',a===atual);});
+    montagem();
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(rolou);}},{passive:true});
+  addEventListener('resize',rolou); rolou();
+
+  /* ===== títulos palavra por palavra ===== */
+  $$('main section h2').forEach(function(h){
+    var i=0;[].slice.call(h.childNodes).forEach(function(n){
+      if(n.nodeType===3){var fr=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return;}var s=document.createElement('span');s.className='w';s.textContent=p;s.style.transitionDelay=(i++*.07)+'s';fr.appendChild(s);});h.replaceChild(fr,n);}
+      else if(n.nodeType===1){n.classList.add('w');n.style.transitionDelay=(i++*.07)+'s';}
+    });
+  });
+
+  /* ===== revelar ===== */
+  var rvs=$$('.rv'), io=null;
+  function revela(){
+    if(RM||!('IntersectionObserver' in window)){rvs.forEach(function(e){e.classList.add('in');});return;}
+    if(io)return;
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08});
+    rvs.forEach(function(e){io.observe(e);});
+  }
+  revela();
+
+  /* ===== pontos da fachada ===== */
+  var D=[
+    [52,26.5,'LED azul','Uma linha de LED azul corre por baixo da testeira e acende a fachada à noite, de ponta a ponta.'],
+    [32,40,'Painel em ACM azul','O fundo da fachada em ACM azul, a cor da marca. As emendas das placas ficam aparentes e alinhadas.'],
+    [24,63,'ONIX em vermelho','Letras em relevo, saltadas do painel, no vermelho da marca.'],
+    [40,55,'FIBER em branco','O FIBER em letras brancas em relevo, ao lado do ONIX.'],
+    [15.5,69,'Moldura prata','A moldura em ACM prata abraça a logo e dá o acabamento de placa de tecnologia.'],
+    [66,58,'Faixa de circuito','Faixa vermelha na diagonal com as trilhas de um circuito em prata. É a conexão, desenhada na fachada.'],
+    [51,79,'Recortes em ACM prata','Recortes angulares em prata que dão movimento e cortam o azul na base do painel.'],
+    [84.5,50,'Retorno lateral','O ACM azul dobra para a lateral e fecha a caixa, para a fachada ficar bonita também de quem chega de lado.'],
+    [76,93,'Telha por baixo','A imagem mostra a telha metálica branca por baixo da marquise, sem forro. A troca da telha, a calha e o rufo não entram no valor da fachada: um calheiro avalia antes e o valor é combinado à parte.']
+  ];
+  var inter=$('#inter'), dk=$('#d-k'), dt=$('#d-t'), dp=$('#d-p'), tourBtn=$('#tour'), tourT=null, cur=0;
+  D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='hot';b.style.left=d[0]+'%';b.style.top=d[1]+'%';b.textContent=i+1;b.setAttribute('aria-label',(i+1)+'. '+d[2]);b.addEventListener('click',function(){paraTour();ponto(i);});inter.appendChild(b);});
+  var hots=$$('.hot',inter);
+  function ponto(i){cur=(i+D.length)%D.length;hots.forEach(function(h,n){h.classList.toggle('on',n===cur);});dk.textContent=(cur+1)+' / '+D.length;dt.textContent=D[cur][2];dp.textContent=D[cur][3];}
+  function paraTour(){clearInterval(tourT);tourT=null;tourBtn.textContent='Fazer o tour';}
+  $('#d-ant').addEventListener('click',function(){paraTour();ponto(cur-1);});
+  $('#d-prox').addEventListener('click',function(){paraTour();ponto(cur+1);});
+  tourBtn.addEventListener('click',function(){
+    if(tourT){paraTour();return;}
+    ponto(0);tourBtn.textContent='Parar o tour';
+    tourT=setInterval(function(){if(cur>=D.length-1){paraTour();return;}ponto(cur+1);},3200);
+  });
+  $$('.mat').forEach(function(m){m.addEventListener('click',function(){paraTour();ponto(+m.dataset.go);inter.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});});});
+  ponto(0);
+
+  /* ===== dia e noite ===== */
+  var cmp=$('#cmp-luz'), rg=$('input',cmp);
+  function f(){cmp.style.setProperty('--x',rg.value+'%');}
+  rg.addEventListener('input',f);f();
+
+  /* anoitecer sozinho uma vez, quando aparece */
+  if('IntersectionObserver' in window&&!RM){
+    var feito=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!feito){feito=true;var t0=performance.now();(function an(n){var k=Math.min(1,(n-t0)/2200),v=55+Math.sin(k*Math.PI*2)*35*(1-k);rg.value=v;f();if(k<1)requestAnimationFrame(an);})(t0);}},{threshold:.6}).observe(cmp);
+  }
+
+  /* ===== galeria: inclinação e ampliação ===== */
+  var cards=$$('.card'), lb=$('#lb'), lbi=$('#lb-img'), lbp=$('#lb-p'), lbn=$('#lb-n'), li=0;
+  if(!RM&&window.matchMedia&&matchMedia('(hover:hover)').matches){
+    cards.forEach(function(c){
+      c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg)';});
+      c.addEventListener('mouseleave',function(){c.style.transform='';});
+    });
+  }
+  function abre(n){li=(n+cards.length)%cards.length;var c=cards[li],im=$('img',c);lbi.src=im.getAttribute('src');lbi.alt=im.alt;var sm=$('small',c);lbp.textContent=sm.textContent+' · '+$('span',c).textContent.replace(sm.textContent,'').trim();lbn.textContent=(li+1)+' / '+cards.length;lb.classList.add('on');}
+  cards.forEach(function(c,i){c.addEventListener('click',function(){abre(i);});});
+  $('.x',lb).addEventListener('click',function(){lb.classList.remove('on');});
+  $('.pv',lb).addEventListener('click',function(e){e.stopPropagation();abre(li-1);});
+  $('.nx',lb).addEventListener('click',function(e){e.stopPropagation();abre(li+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')abre(li+1);if(e.key==='ArrowLeft')abre(li-1);});
+  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)abre(li+(dx<0?1:-1));},{passive:true});
+
+  /* ===== vídeo ===== */
+  var vc=$('#vid-cidade');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=vc.play();if(p&&p.catch)p.catch(function(){vc.controls=true;});}else vc.pause();});},{threshold:0.4}).observe(vc);
+  } else vc.controls=true;
+  $('#vid-full').addEventListener('click',function(){try{var el=vc.requestFullscreen?vc:null;if(el){var p=vc.requestFullscreen();if(p&&p.catch)p.catch(function(){});}else if(vc.webkitEnterFullscreen)vc.webkitEnterFullscreen();}catch(e){}var q=vc.play();if(q&&q.catch)q.catch(function(){});});
+
+  /* ===== valor: contagem ===== */
+  var vn=$('#valor-n span');
+  if('IntersectionObserver' in window&&!RM){
+    var cont=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!cont){cont=true;FX.burst(20);var alvo=29400,t0=performance.now();(function c(n){var k=Math.min(1,(n-t0)/1600),q=1-Math.pow(1-k,3),v=alvo*q;vn.textContent=v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});if(k<1)requestAnimationFrame(c);else vn.textContent='29.400,00';})(t0);}},{threshold:.5}).observe(vn);
+  }
+
+  /* ===== modelo 3D ===== */
+  /* modelo 3D */
+  (function(){
+    var box=$('#m3'), cv=$('#m3-cv'), msg=$('#m3-msg'), bar=$('#m3-prog'), gl=null, pronto=false, sujo=true, anim=null;
+    var VISTAS=[
+      {t:[0,2,2.6],yaw:-0.5,pitch:0.08,d:16},
+      {t:[0,0,2.6],yaw:0,pitch:0.04,d:12},
+      {t:[-0.9,-0.1,3.75],yaw:-0.18,pitch:0.03,d:4.6},
+      {t:[0,0,2.8],yaw:0.78,pitch:0.07,d:11},
+      {t:[0,4,1.3],yaw:0,pitch:0.02,d:5.2},
+      {t:[0,3,1],yaw:-0.35,pitch:0.85,d:30}
+    ];
+    var cam={t:VISTAS[0].t.slice(),yaw:VISTAS[0].yaw,pitch:VISTAS[0].pitch,d:VISTAS[0].d};
+    var U={}, nOp=0, nIdx=0, bmin=[0,0,0], bsz=[1,1,1], progA=null, progC=null, vao=null, vaoC=null;
+    function erro(t){box.classList.remove('carrega');msg.textContent=t;}
+    function sh(tp,src){var s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+    function pr(v,f){var p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
+    var VS='#version 300 es\nlayout(location=0) in vec3 aP;layout(location=1) in float aF;layout(location=2) in vec4 aC;uniform mat4 uVP;uniform vec3 uMin,uSize;out vec3 vW;out vec4 vC;flat out float vF;void main(){vec3 w=uMin+aP*uSize;vW=w;vC=aC;vF=aF;gl_Position=uVP*vec4(w,1.);}';
+    var FS='#version 300 es\nprecision highp float;in vec3 vW;in vec4 vC;flat in float vF;uniform vec3 uEye;out vec4 o;void main(){bool emi=vF>1.5;bool um=mod(vF,2.)>.5;if(um&&!gl_FrontFacing)discard;vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));vec3 v=normalize(uEye-vW);if(dot(n,v)<0.)n=-n;vec3 L=normalize(vec3(-.42,-.62,.66));float dif=max(dot(n,L),0.);float hemi=.5+.5*n.z;vec3 c=vC.rgb*(.46+.2*hemi+.5*dif);if(emi)c=min(vC.rgb*1.12,vec3(1.));float fog=clamp((length(uEye-vW)-45.)/80.,0.,.55);c=mix(c,vec3(.62,.68,.76),fog);o=vec4(c,vC.a);}';
+    var VC='#version 300 es\nout vec2 p;void main(){vec2 q=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));p=q;gl_Position=vec4(q*2.-1.,1.,1.);}';
+    var FC='#version 300 es\nprecision mediump float;in vec2 p;out vec4 o;void main(){vec3 a=vec3(.80,.84,.88),b=vec3(.36,.52,.72);o=vec4(mix(a,b,smoothstep(.35,1.,p.y)),1.);}';
+    function norm(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
+    function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+    function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+    function eixo(){
+      var cp=Math.cos(cam.pitch), e=[cam.t[0]+cam.d*Math.sin(cam.yaw)*cp, cam.t[1]-cam.d*Math.cos(cam.yaw)*cp, cam.t[2]+cam.d*Math.sin(cam.pitch)];
+      if(e[2]<0.35)e[2]=0.35;
+      var f=norm([cam.t[0]-e[0],cam.t[1]-e[1],cam.t[2]-e[2]]), s=norm(cross(f,[0,0,1])), u=cross(s,f);
+      return {e:e,f:f,s:s,u:u};
+    }
+    function limita(){
+      cam.pitch=Math.max(0.01,Math.min(1.5,cam.pitch)); cam.d=Math.max(1.2,Math.min(70,cam.d));
+      cam.t[0]=Math.max(bmin[0],Math.min(bmin[0]+bsz[0],cam.t[0])); cam.t[1]=Math.max(bmin[1],Math.min(bmin[1]+bsz[1],cam.t[1])); cam.t[2]=Math.max(0.2,Math.min(9,cam.t[2]));
+    }
+    function desenha(){
+      sujo=false; if(!pronto)return;
+      var dpr=Math.min(window.devicePixelRatio||1,2), w=Math.round(cv.clientWidth*dpr), h=Math.round(cv.clientHeight*dpr);
+      if(!w||!h)return;
+      if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+      gl.viewport(0,0,w,h);
+      limita(); var a=eixo(), e=a.e, f=a.f, s=a.s, u=a.u;
+      var asp=w/h, fov=(asp<1?58:42)*Math.PI/180, t=1/Math.tan(fov/2), n=0.15, fa=260;
+      var V=[s[0],u[0],-f[0],0, s[1],u[1],-f[1],0, s[2],u[2],-f[2],0, -dot(s,e),-dot(u,e),dot(f,e),1];
+      var P=[t/asp,0,0,0, 0,t,0,0, 0,0,(fa+n)/(n-fa),-1, 0,0,2*fa*n/(n-fa),0];
+      var M=new Float32Array(16);
+      for(var c=0;c<4;c++)for(var r=0;r<4;r++){var x=0;for(var k=0;k<4;k++)x+=P[k*4+r]*V[c*4+k];M[c*4+r]=x;}
+      gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(false);
+      gl.useProgram(progC);gl.bindVertexArray(vaoC);gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(progA);gl.bindVertexArray(vao);
+      gl.uniformMatrix4fv(U.vp,false,M);gl.uniform3fv(U.eye,e);gl.uniform3fv(U.min,bmin);gl.uniform3fv(U.size,bsz);
+      gl.drawElements(gl.TRIANGLES,nOp,gl.UNSIGNED_INT,0);
+      if(nIdx>nOp){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,nIdx-nOp,gl.UNSIGNED_INT,nOp*4);gl.depthMask(true);gl.disable(gl.BLEND);}
+    }
+    function pede(){if(!sujo){sujo=true;requestAnimationFrame(desenha);}}
+    function vaiPara(v){
+      cancelAnimationFrame(anim);
+      var a={t:cam.t.slice(),yaw:cam.yaw,pitch:cam.pitch,d:cam.d}, t0=performance.now(), dur=RM?1:900;
+      var dy=v.yaw-a.yaw; while(dy>Math.PI)dy-=2*Math.PI; while(dy<-Math.PI)dy+=2*Math.PI;
+      (function passo(now){
+        var k=Math.min(1,(now-t0)/dur), q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+        for(var i=0;i<3;i++)cam.t[i]=a.t[i]+(v.t[i]-a.t[i])*q;
+        cam.yaw=a.yaw+dy*q;cam.pitch=a.pitch+(v.pitch-a.pitch)*q;cam.d=a.d+(v.d-a.d)*q;
+        sujo=true;desenha(); if(k<1)anim=requestAnimationFrame(passo);
+      })(t0);
+    }
+    function monta(buf){
+      var dv=new DataView(buf);
+      if(dv.getUint32(0,true)!==0x31564148)throw new Error('formato');
+      var nV=dv.getUint32(4,true); nIdx=dv.getUint32(8,true); nOp=dv.getUint32(12,true);
+      for(var i=0;i<3;i++){bmin[i]=dv.getFloat32(16+i*4,true);bsz[i]=dv.getFloat32(28+i*4,true);}
+      var o=40, vb=new Uint8Array(buf,o,nV*12), dl=new Int32Array(buf.slice(o+nV*12,o+nV*12+nIdx*4)), idx=new Uint32Array(nIdx), acc=0;
+      for(var j=0;j<nIdx;j++){acc+=dl[j];idx[j]=acc;}
+      gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+      if(!gl)throw new Error('webgl2');
+      progA=pr(VS,FS);progC=pr(VC,FC);
+      U={vp:gl.getUniformLocation(progA,'uVP'),eye:gl.getUniformLocation(progA,'uEye'),min:gl.getUniformLocation(progA,'uMin'),size:gl.getUniformLocation(progA,'uSize')};
+      vaoC=gl.createVertexArray();
+      vao=gl.createVertexArray();gl.bindVertexArray(vao);
+      var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,vb,gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,12,0);
+      gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,1,gl.UNSIGNED_SHORT,false,12,6);
+      gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,4,gl.UNSIGNED_BYTE,true,12,8);
+      var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+      gl.bindVertexArray(null);
+      cv.addEventListener('webglcontextlost',function(e){e.preventDefault();pronto=false;box.classList.remove('on');erro('O modelo foi fechado pelo navegador. Toque para abrir de novo.');box.classList.remove('carrega');carregado=false;});
+      pronto=true;box.classList.remove('carrega');box.classList.add('on');sujo=true;desenha();
+    }
+    var carregado=false;
+    function abre(){
+      if(carregado){ if(pronto){box.classList.add('on');pede();} return; }
+      carregado=true;box.classList.add('carrega');msg.textContent='Carregando o modelo…';
+      fetch('model/onix.json').then(function(r){
+        if(!r.ok)throw new Error('http');
+        var tot=1340000, lido=0, partes=[], rd=r.body&&r.body.getReader?r.body.getReader():null;
+        if(!rd)return r.arrayBuffer();
+        return (function le(){return rd.read().then(function(x){
+          if(x.done){var u=new Uint8Array(lido),p=0;partes.forEach(function(c){u.set(c,p);p+=c.length;});return u.buffer;}
+          partes.push(x.value);lido+=x.value.length;bar.style.width=Math.min(96,lido/tot*100)+'%';return le();});})();
+      }).then(function(txt){
+        var s=JSON.parse(new TextDecoder().decode(txt)).dados, bin=atob(s), n=bin.length, by=new Uint8Array(n);
+        for(var i=0;i<n;i++)by[i]=bin.charCodeAt(i);
+        return by.buffer;
+      }).then(function(buf){
+        var h=new Uint8Array(buf,0,2);
+        if(h[0]===0x1f&&h[1]===0x8b){
+          if(!('DecompressionStream' in window))throw new Error('gzip');
+          return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+        }
+        return buf;
+      }).then(function(buf){bar.style.width='100%';monta(buf);}).catch(function(e){
+        carregado=false;
+        erro(e&&(e.message==='webgl2'||e.message==='gzip')?'Este navegador não abre o modelo 3D. Tente pelo Chrome ou Safari atualizados.':'Não foi possível carregar o modelo. Toque para tentar de novo.');
+      });
+    }
+    $('#m3-abrir').addEventListener('click',abre);
+    $('#m3-sair').addEventListener('click',function(){box.classList.remove('on');if(document.fullscreenElement===box&&document.exitFullscreen)document.exitFullscreen();});
+    box.addEventListener('m3-vista',function(e){if(pronto&&e.detail)vaiPara(e.detail);});
+    $$('.m3 [data-v]').forEach(function(b){b.addEventListener('click',function(){vaiPara(VISTAS[+b.dataset.v]);});});
+    var bf=$('#m3-full');
+    if(!box.requestFullscreen||document.fullscreenEnabled===false)bf.style.display='none';
+    bf.addEventListener('click',function(){try{var p=document.fullscreenElement?document.exitFullscreen():box.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}});
+    document.addEventListener('fullscreenchange',function(){bf.textContent=document.fullscreenElement===box?'Sair da tela cheia':'Tela cheia';setTimeout(pede,60);});
+    /* gestos */
+    var pts={}, ultD=0, ultC=null;
+    function usou(){box.classList.add('usou');cancelAnimationFrame(anim);}
+    function lista(){return Object.keys(pts).map(function(k){return pts[k];});}
+    cv.addEventListener('pointerdown',function(e){if(!pronto)return;cv.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey};var l=lista();if(l.length===2){ultD=Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y);ultC={x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2};}});
+    cv.addEventListener('pointermove',function(e){
+      var p=pts[e.pointerId]; if(!p||!pronto)return;
+      var dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX;p.y=e.clientY;
+      var l=lista();
+      if(l.length===1){
+        if(p.b===2||p.b===1||p.sh)move(dx,dy);
+        else{cam.yaw-=dx*0.006;cam.pitch+=dy*0.005;}
+      }else if(l.length===2){
+        var d=Math.hypot(l[0].x-l[1].x,l[0].y-l[1].y), c={x:(l[0].x+l[1].x)/2,y:(l[0].y+l[1].y)/2};
+        if(ultD>0&&d>0)cam.d*=ultD/d;
+        if(ultC)move(c.x-ultC.x,c.y-ultC.y);
+        ultD=d;ultC=c;
+      }
+      usou();pede();
+    });
+    function solta(e){delete pts[e.pointerId];ultD=0;ultC=null;}
+    cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);
+    cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+    function move(dx,dy){var a=eixo(),k=cam.d/Math.max(300,cv.clientHeight)*1.1;for(var i=0;i<3;i++)cam.t[i]+=(-dx*a.s[i]+dy*a.u[i])*k;}
+    cv.addEventListener('wheel',function(e){if(!pronto||!box.classList.contains('on'))return;e.preventDefault();cam.d*=Math.exp((e.deltaMode===1?e.deltaY*30:e.deltaY)*0.0012);usou();pede();},{passive:false});
+    cv.addEventListener('dblclick',function(){if(pronto)vaiPara(VISTAS[0]);});
+    cv.addEventListener('keydown',function(e){if(!pronto)return;var k=e.key,h=true;
+      if(k==='ArrowLeft')cam.yaw+=0.08;else if(k==='ArrowRight')cam.yaw-=0.08;else if(k==='ArrowUp')cam.pitch+=0.06;else if(k==='ArrowDown')cam.pitch-=0.06;else if(k==='+'||k==='=')cam.d*=0.9;else if(k==='-')cam.d*=1.1;else h=false;
+      if(h){e.preventDefault();usou();pede();}});
+    addEventListener('resize',pede);
+    if('ResizeObserver' in window)new ResizeObserver(pede).observe(box);
+  })();
+
+})();
+</script>
+</body>
+</html>
